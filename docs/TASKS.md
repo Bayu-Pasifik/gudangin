@@ -9,11 +9,11 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
 
 ## Fase 1 — Prototype modeling (M1)
-- [ ] Buat modul dasar: rak, palet, kardus, lantai + marka (smooth + bevel)
-- [ ] Buat lorong gudang sederhana sepanjang sumbu Z dengan 2 stasiun
-- [ ] Tambahkan Empty `station_01_dock`, `station_02_scan` sebagai titik kamera
-- [ ] Cek: halus (tidak kotak-kotak), di bawah 80k segitiga, export GLB + Draco
-- [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
+- [x] Buat modul dasar: rak, palet, kardus, lantai + marka (smooth + bevel)
+- [x] Buat lorong gudang sederhana sepanjang sumbu Z dengan 2 stasiun
+- [x] Tambahkan Empty `station_01_dock`, `station_02_scan` sebagai titik kamera
+- [x] Cek: halus (tidak kotak-kotak), di bawah 80k segitiga, export GLB + Draco
+- [x] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
 ## Fase 2 — Setup proyek
 - [ ] Inisialisasi Vite + React + TypeScript
@@ -76,3 +76,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 0, repo: `PRD.md`, `STYLE.md`, `TASKS.md` dipindah ke `docs/`; git diinisialisasi (branch `main`, remote `origin` ke GitHub).
 - Fase 0, konten: `src/data/tour.json` berisi 10 stasiun (hero + 9, termasuk cold) dan 17 metrik placeholder; lolos cek struktur (id/metrik unik, judul maks 4 kata). Brand, harga, nomor WA masih placeholder.
 - Fase 0, Blender: Blender 5.3.0 via MCP, uji kubus bevel + smooth (108 tris) dan export GLB Draco berhasil. Status addon MCP melaporkan perlu update, eksekusi kode tetap jalan.
+- Fase 1: model dibuat lewat skrip `blender/`; `warehouse.glb` 38.620 segitiga, 50 KB (Draco), 13 mesh bersama untuk 207 node; lolos `node scripts/check-glb.mjs` dan cek visual. Empty `look_NN_*` ditambah sebagai arah pandang kamera.
