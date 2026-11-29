@@ -1,0 +1,76 @@
+# TASKS — Gudang 3D Tour
+
+Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
+
+## Fase 0 — Persiapan
+- [ ] Tulis daftar stasiun final (9-10) dan teks placeholder tiap stasiun
+- [ ] Siapkan metrik tiap stasiun (nama, satuan, nilai dasar)
+- [ ] Siapkan Blender + Blender MCP, uji dengan objek sederhana
+- [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
+
+## Fase 1 — Prototype modeling (M1)
+- [ ] Buat modul dasar: rak, palet, kardus, lantai + marka (smooth + bevel)
+- [ ] Buat lorong gudang sederhana sepanjang sumbu Z dengan 2 stasiun
+- [ ] Tambahkan Empty `station_01_dock`, `station_02_scan` sebagai titik kamera
+- [ ] Cek: halus (tidak kotak-kotak), di bawah 80k segitiga, export GLB + Draco
+- [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
+
+## Fase 2 — Setup proyek
+- [ ] Inisialisasi Vite + React + TypeScript
+- [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
+- [ ] Buat `tokens.css` dari `STYLE.md`
+- [ ] Buat `tour.json` + tipe TypeScript sesuai PRD
+- [ ] Konfigurasi Draco loader
+
+## Fase 3 — Scroll dan kamera
+- [ ] Container scroll panjang + satu pin utama + Lenis
+- [ ] `useScrollProgress` (0-1) dan master timeline GSAP (scrub)
+- [ ] `CameraPath` dari `CatmullRomCurve3` dengan titik dari Empty stasiun
+- [ ] Uji perjalanan kamera 2 stasiun: halus, tanpa lompat
+- [ ] Loading screen dengan progress
+
+## Fase 4 — UI dan realtime
+- [ ] Hero (judul, tombol "Mulai Tur", input resi simulasi)
+- [ ] `StationPanel` + `MetricCard` dari `tour.json`, tampil bertahap per momen
+- [ ] Interface `DataSource` + simulator di `src/sim/` (counter, status, event)
+- [ ] Label "Data simulasi"
+- [ ] Progress rail/minimap + lompat ke stasiun
+- [ ] CTA WhatsApp dengan pesan otomatis
+
+## Fase 5 — Model lengkap (M2)
+- [ ] Bangun semua stasiun: dock, scan, rak, area khusus, picking, packing, conveyor, loading
+- [ ] Tambah props bergerak: forklift, kardus di conveyor, truk
+- [ ] Pakai instancing untuk rak/kardus/palet
+- [ ] Export satu `warehouse.glb`, cek di bawah 4 MB
+- [ ] Atur rentang progress (`range`) tiap stasiun dan jeda ringan antar stasiun
+
+## Fase 6 — Mobile dan performa (M3)
+- [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, gerakan ambient dikurangi
+- [ ] Culling area jauh berdasarkan stasiun aktif
+- [ ] Uji pin + scroll panjang di Android dan iOS Safari
+- [ ] Fallback tanpa WebGL (versi 2D bergulir)
+- [ ] Hormati `prefers-reduced-motion`
+- [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
+
+## Fase 6b — Konten asli
+- [ ] Ganti teks, angka, paket layanan, dan nomor WhatsApp dengan data asli
+- [ ] Pastikan foto/logo milik sendiri atau berlisensi
+- [ ] Meta SEO, Open Graph, favicon
+
+## Fase 7 — Deploy (M4)
+- [ ] `vite.config.ts` dengan `base: './'`
+- [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
+- [ ] `npm run build`, upload isi `dist/` ke shared hosting
+- [ ] Uji di domain asli (desktop + HP)
+- [ ] README singkat: cara ganti konten, model, dan sumber data
+
+## Backlog (opsional)
+- [ ] Ganti simulator dengan Google Sheets / API / WebSocket
+- [ ] Mode siang/malam gudang
+- [ ] Suara ambient opsional
+- [ ] Formulir permintaan penawaran
+- [ ] Skrip ganti tema untuk klien lain
+
+## Catatan kerja
+<!-- Claude Code: tulis ringkasan singkat tiap task selesai di sini -->
+- Fase 0, repo: `PRD.md`, `STYLE.md`, `TASKS.md` dipindah ke `docs/`; git diinisialisasi (branch `main`, remote `origin` ke GitHub).
