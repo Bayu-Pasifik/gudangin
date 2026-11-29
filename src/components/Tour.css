@@ -11,6 +11,15 @@
   overflow: hidden;
 }
 
+/* Reduced motion: hides the camera cut between two stations. */
+.tour__fade {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Sits above the canvas; only panels and the rail catch pointer events. */
 .tour__overlay {
   position: absolute;

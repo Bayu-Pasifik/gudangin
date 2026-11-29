@@ -22,6 +22,7 @@ export function buildWarehouse(source: Object3D): WarehouseGraph {
   const batches = new Map<string, { zone: number; meshes: Mesh[] }>();
   const instanced: InstancedMesh[] = [];
   const bounds = new Box3();
+  const nodeNames = new Map<Object3D, string>();
 
   const zoneGroup = (zone: number) => {
     let group = zones.get(zone);
@@ -36,13 +37,17 @@ export function buildWarehouse(source: Object3D): WarehouseGraph {
 
   const placeCopy = (mesh: Mesh, parent: Group) => {
     const copy = mesh.clone(false);
+    // Multi-material nodes load as groups, so remember which node a mesh came from.
+    copy.userData = { node: nodeNames.get(mesh) };
     mesh.matrixWorld.decompose(copy.position, copy.quaternion, copy.scale);
     parent.add(copy);
   };
 
-  const visit = (object: Object3D) => {
+  const visit = (object: Object3D, node: string) => {
+    nodeNames.set(object, node);
     if (DYNAMIC_NAME.test(object.name)) {
       const copy = object.clone(true);
+      copy.traverse((child) => (child.userData = { node: object.name }));
       dynamic.set(object.name, copy);
       root.add(copy);
       return;
@@ -61,9 +66,9 @@ export function buildWarehouse(source: Object3D): WarehouseGraph {
         batches.set(key, batch);
       }
     }
-    object.children.forEach(visit);
+    object.children.forEach((child) => visit(child, node));
   };
-  source.children.forEach(visit);
+  source.children.forEach((child) => visit(child, child.name));
 
   for (const { zone, meshes } of batches.values()) {
     const group = zoneGroup(zone);

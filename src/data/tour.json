@@ -59,7 +59,7 @@
       "details": ["Kondisi kemasan diperiksa.", "Selisih jumlah langsung ditandai."],
       "metrics": [
         { "key": "scanAccuracy", "label": "Akurasi scan", "unit": "%", "base": 99.6, "decimals": 1, "sim": { "type": "gauge", "min": 99.3, "max": 99.9, "step": 0.1 } },
-        { "key": "processSeconds", "label": "Waktu proses", "unit": "detik", "base": 4.2, "decimals": 1, "sim": { "type": "gauge", "min": 3.6, "max": 5.0, "step": 0.2 } },
+        { "key": "processSeconds", "label": "Waktu proses", "unit": "dtk", "base": 4.2, "decimals": 1, "sim": { "type": "gauge", "min": 3.6, "max": 5.0, "step": 0.2 } },
         { "key": "itemsPerHour", "label": "Barang / jam", "base": 1200, "sim": { "type": "gauge", "min": 1120, "max": 1290, "step": 12 } }
       ],
       "interlude": "Pindai sekali, datanya dipakai di semua tahap."

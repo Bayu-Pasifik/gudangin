@@ -6,6 +6,8 @@ import { tour } from '../data/tour';
 import { createCameraPath, type CameraStop } from './cameraMath';
 import { DRACO_PATH, WAREHOUSE_URL } from './dracoConfig';
 import { smoothstep } from './propMotion';
+import { snapProgress } from './reducedMotion';
+import { ShadowLight } from './ShadowLight';
 import { StationLight } from './StationLight';
 
 const LANDSCAPE_FOV = 55;
@@ -20,7 +22,14 @@ export const FOG_FAR = 60;
 /** Beyond this camera-to-focus distance the fog retreats so the overview stays visible. */
 const CLOSE_DISTANCE = 15;
 
-export function CameraPath({ getProgress }: { getProgress: () => number }) {
+interface Props {
+  getProgress: () => number;
+  /** Reduced motion: cut between stations instead of walking. */
+  still: boolean;
+  shadows: boolean;
+}
+
+export function CameraPath({ getProgress, still, shadows }: Props) {
   const { scene } = useGLTF(WAREHOUSE_URL, DRACO_PATH);
   const [look] = useState(() => new Vector3());
 
@@ -43,7 +52,7 @@ export function CameraPath({ getProgress }: { getProgress: () => number }) {
   }, [scene]);
 
   useFrame(({ camera, size, scene: world }) => {
-    const progress = getProgress();
+    const progress = still ? snapProgress(tour.stations, getProgress()) : getProgress();
     const portrait = size.width < size.height;
     path.sample(progress, camera.position, look);
 
@@ -68,5 +77,10 @@ export function CameraPath({ getProgress }: { getProgress: () => number }) {
     }
   });
 
-  return <StationLight target={look} getProgress={getProgress} />;
+  return (
+    <>
+      <ShadowLight target={look} shadows={shadows} />
+      <StationLight target={look} getProgress={getProgress} />
+    </>
+  );
 }

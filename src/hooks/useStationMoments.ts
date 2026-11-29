@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { useLayoutEffect, type RefObject } from 'react';
 import type { Range } from '../data/types';
+import { useReducedMotion } from './useReducedMotion';
 
 interface Options {
   /** The first panel is visible on load; the last one stays at the end. */
@@ -15,12 +16,16 @@ export function useStationMoments(
   [from, to]: Range,
   { enter, exit }: Options,
 ) {
+  const still = useReducedMotion();
+
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
     const span = to - from;
     const tweens: gsap.core.Tween[] = [];
-    const hidden = { autoAlpha: 0, y: 28 };
+    // Reduced motion fades only; nothing slides.
+    const slide = still ? 0 : 28;
+    const hidden = { autoAlpha: 0, y: slide };
     const shown = { autoAlpha: 1, y: 0 };
 
     const add = (tween: gsap.core.Tween, at: number) => {
@@ -40,10 +45,10 @@ export function useStationMoments(
       reveal('[data-moment="metric"]', 0.4);
     }
     if (exit) {
-      const away = { autoAlpha: 0, y: -24, duration: span * 0.12, immediateRender: false };
+      const away = { autoAlpha: 0, y: -slide, duration: span * 0.12, immediateRender: false };
       add(gsap.fromTo(root, shown, { ...away, ease: 'power2.inOut' }), 0.88);
     }
 
     return () => tweens.forEach((tween) => tween.revert());
-  }, [ref, timeline, from, to, enter, exit]);
+  }, [ref, timeline, from, to, enter, exit, still]);
 }

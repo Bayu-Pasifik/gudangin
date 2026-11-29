@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { Color, type PointLight, type Vector3 } from 'three';
+import { stationIndexAt } from '../data/stationIndex';
 import { tour } from '../data/tour';
 import { cssColor } from './theme';
 
@@ -29,11 +30,7 @@ export function StationLight({ target, getProgress }: Props) {
 
   useFrame(() => {
     if (!light.current) return;
-    const progress = getProgress();
-    let index = 0;
-    while (index < tour.stations.length - 1 && progress > tour.stations[index].range[1]) {
-      index += 1;
-    }
+    const index = stationIndexAt(tour.stations, getProgress());
     light.current.color.lerp(colors[index], 0.08);
     light.current.position.set(target.x, target.y + 2.5, target.z);
   });

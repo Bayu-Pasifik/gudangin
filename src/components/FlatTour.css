@@ -1,0 +1,27 @@
+.flat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px var(--page-padding);
+}
+
+.flat__step {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(640px, 100%);
+}
+
+/* Reuses the panel look, laid out in the normal page flow. */
+.flat .panel {
+  position: static;
+  width: 100%;
+  max-height: none;
+}
+
+.flat__interlude {
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  text-align: center;
+}

@@ -45,12 +45,12 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Atur rentang progress (`range`) tiap stasiun dan jeda ringan antar stasiun
 
 ## Fase 6 — Mobile dan performa (M3)
-- [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, gerakan ambient dikurangi
-- [ ] Culling area jauh berdasarkan stasiun aktif
+- [x] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, gerakan ambient dikurangi
+- [x] Culling area jauh berdasarkan stasiun aktif
 - [ ] Uji pin + scroll panjang di Android dan iOS Safari
-- [ ] Fallback tanpa WebGL (versi 2D bergulir)
-- [ ] Hormati `prefers-reduced-motion`
-- [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
+- [x] Fallback tanpa WebGL (versi 2D bergulir)
+- [x] Hormati `prefers-reduced-motion`
+- [x] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
 
 ## Fase 6b — Konten asli
 - [ ] Ganti teks, angka, paket layanan, dan nomor WhatsApp dengan data asli
@@ -81,3 +81,5 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 3: tinggi `1400vh` (14 layar), stage sticky, Lenis + satu ScrollTrigger (`scrub: 0.6`); kamera mengikuti kurva Empty (hero ditambah) dan melambat di tiap stasiun. Tes `tests/cameraMath.test.ts` dan cek browser (dev + preview) lolos. Stasiun 3-9 dilewati sampai dimodelkan di Fase 5.
 - Fase 4: hero, panel bertahap, jeda antar stasiun, daftar event/order, rail, CTA WhatsApp, dan kartu paket; simulator ber-seed di balik `DataSource`. 11 tes lolos; cek browser 1280x720, 1366x640, 360x640 tanpa error dan panel muat. Nomor WhatsApp dan harga masih placeholder. Target build diturunkan ke Safari 15.
 - Fase 5: semua area dimodelkan (cold room, picking, packing, sortir, dua dock, truk, forklift); `warehouse.glb` 74.632 segitiga, 118 KB. Instancing per zona 16 m di `src/three/instancing.ts`; forklift, paket conveyor, dan truk bergerak. 15 tes lolos dan tiap stasiun dicek di browser.
+- Fase 6: HP memakai pixel ratio 1.5, tanpa bayangan, forklift diam; culling per zona; render berhenti saat tur di luar layar; fallback 2D (tanpa WebGL2 atau GLB gagal); reduced motion memotong kamera antar stasiun dengan fade. 19 tes lolos. Lighthouse mobile pada build lokal (PC dengan GPU desktop): Performance 71, Accessibility 100; ulangi di domain asli.
+- Fase 6, belum selesai: uji pin dan scroll di Android serta iOS Safari asli (butuh perangkat), termasuk target 30 fps.
