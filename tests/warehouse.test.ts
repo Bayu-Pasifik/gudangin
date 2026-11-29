@@ -52,3 +52,13 @@ test('trucks arrive and leave with the scroll progress', () => {
   assert.equal(departingZ(-119, 0.5, 0.86, 0.91), -119);
   assert.equal(departingZ(-119, 0.95, 0.86, 0.91), -133);
 });
+
+test('merged meshes are zoned by where their geometry is, not by their origin', () => {
+  const scene = new Group();
+  // Like packing_tables in the GLB: origin at zero, vertices far down the corridor.
+  const merged = new Mesh(new BoxGeometry(2, 2, 6).translate(0, 0, -80), new MeshBasicMaterial());
+  merged.name = 'packing_tables';
+  scene.add(merged);
+  const graph = buildWarehouse(scene);
+  assert.deepEqual([...graph.zones.keys()], [5]);
+});

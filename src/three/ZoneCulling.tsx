@@ -6,7 +6,8 @@ import { ZONE_LENGTH } from './instancing';
 /** Hides zones the fog already swallows. In the overview the fog retreats and all return. */
 export function ZoneCulling({ zones }: { zones: Map<number, Group> }) {
   useFrame(({ camera, scene }) => {
-    const reach = scene.fog instanceof Fog ? scene.fog.far : Infinity;
+    // A mesh can stick out of its zone by half a zone, hence the margin.
+    const reach = scene.fog instanceof Fog ? scene.fog.far + ZONE_LENGTH / 2 : Infinity;
     zones.forEach((group, zone) => {
       group.visible = zoneVisible(zone, ZONE_LENGTH, camera.position.z, reach);
     });

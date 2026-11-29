@@ -1,4 +1,4 @@
-import { Box3, Group, InstancedMesh, Mesh, type Object3D } from 'three';
+import { Box3, Group, InstancedMesh, Mesh, Vector3, type Object3D } from 'three';
 
 /** Length of one slice of the corridor; used for batching and culling. */
 export const ZONE_LENGTH = 16;
@@ -22,6 +22,7 @@ export function buildWarehouse(source: Object3D): WarehouseGraph {
   const batches = new Map<string, { zone: number; meshes: Mesh[] }>();
   const instanced: InstancedMesh[] = [];
   const bounds = new Box3();
+  const center = new Vector3();
   const nodeNames = new Map<Object3D, string>();
 
   const zoneGroup = (zone: number) => {
@@ -58,7 +59,8 @@ export function buildWarehouse(source: Object3D): WarehouseGraph {
       if (bounds.max.z - bounds.min.z > ZONE_LENGTH) {
         placeCopy(object, root);
       } else {
-        const zone = Math.floor(-object.matrixWorld.elements[14] / ZONE_LENGTH);
+        // Merged meshes keep their origin at zero, so the zone comes from the geometry.
+        const zone = Math.floor(-bounds.getCenter(center).z / ZONE_LENGTH);
         const material = Array.isArray(object.material) ? object.material[0] : object.material;
         const key = `${object.geometry.uuid}|${material.uuid}|${zone}`;
         const batch = batches.get(key) ?? { zone, meshes: [] };
