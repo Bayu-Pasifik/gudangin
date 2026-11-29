@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Vector3 } from 'three';
+import { ARRIVAL } from '../src/data/stationIndex.ts';
 import type { Station } from '../src/data/types.ts';
 import { createCameraPath, monotoneCurve } from '../src/three/cameraMath.ts';
 
@@ -62,6 +63,19 @@ test('camera sits near each station at the middle of its range', () => {
       position.distanceTo(stop.position) < 1,
       `off by ${position.distanceTo(stop.position)}`,
     );
+  }
+});
+
+test('jumping to a station lands while the camera is still there', () => {
+  const path = createCameraPath(stops);
+  const position = new Vector3();
+  const look = new Vector3();
+  // The first and last station have their own jump targets (0 and 1).
+  for (const stop of stops.slice(1, -1)) {
+    const [from, to] = stop.range;
+    path.sample(from + (to - from) * ARRIVAL, position, look);
+    const off = position.distanceTo(stop.position);
+    assert.ok(off < 1, `${off} m away at range ${stop.range}`);
   }
 });
 

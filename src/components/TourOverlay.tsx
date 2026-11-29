@@ -1,3 +1,4 @@
+import { ARRIVAL } from '../data/stationIndex';
 import { tour } from '../data/tour';
 import type { Range } from '../data/types';
 import { CTA } from './CTA';
@@ -8,8 +9,6 @@ import { StationPanel } from './StationPanel';
 
 /** How far an interlude reaches into the stations on both sides of a gap. */
 const INTERLUDE_OVERLAP = 0.008;
-/** Point inside a range where all moments of a station are visible. */
-const ARRIVAL = 0.75;
 
 const INTERLUDES = tour.stations.slice(0, -1).map((station, i) => ({
   id: station.id,
