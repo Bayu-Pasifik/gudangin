@@ -1,13 +1,9 @@
-import { lazy, Suspense } from 'react';
-
-const Scene = lazy(() => import('./three/Scene'));
+import { Tour } from './components/Tour';
 
 export function App() {
   return (
-    <main style={{ height: '100vh' }}>
-      <Suspense fallback={null}>
-        <Scene />
-      </Suspense>
+    <main>
+      <Tour />
     </main>
   );
 }

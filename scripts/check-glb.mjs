@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs';
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_TRIANGLES = 80_000;
-const REQUIRED_NODES = ['station_01_dock', 'look_01_dock', 'station_02_scan', 'look_02_scan'];
+const REQUIRED_NODES = ['00_hero', '01_dock', '02_scan'].flatMap((slug) => [
+  `station_${slug}`,
+  `look_${slug}`,
+]);
 
 const path = process.argv[2] ?? 'public/models/warehouse.glb';
 const file = readFileSync(path);

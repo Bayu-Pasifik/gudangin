@@ -1,0 +1,42 @@
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: var(--bg);
+}
+
+.loading__label {
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+}
+
+.loading__bar {
+  width: min(280px, 60vw);
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--steel);
+}
+
+.loading__bar::-webkit-progress-bar {
+  background: var(--steel);
+}
+
+.loading__bar::-webkit-progress-value {
+  background: var(--safety);
+}
+
+.loading__bar::-moz-progress-bar {
+  background: var(--safety);
+}
+
+.loading__value {
+  font-family: var(--font-number);
+  color: var(--concrete);
+}

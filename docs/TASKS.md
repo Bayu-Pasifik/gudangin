@@ -23,11 +23,11 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Konfigurasi Draco loader
 
 ## Fase 3 — Scroll dan kamera
-- [ ] Container scroll panjang + satu pin utama + Lenis
-- [ ] `useScrollProgress` (0-1) dan master timeline GSAP (scrub)
-- [ ] `CameraPath` dari `CatmullRomCurve3` dengan titik dari Empty stasiun
-- [ ] Uji perjalanan kamera 2 stasiun: halus, tanpa lompat
-- [ ] Loading screen dengan progress
+- [x] Container scroll panjang + satu pin utama + Lenis
+- [x] `useScrollProgress` (0-1) dan master timeline GSAP (scrub)
+- [x] `CameraPath` dari `CatmullRomCurve3` dengan titik dari Empty stasiun
+- [x] Uji perjalanan kamera 2 stasiun: halus, tanpa lompat
+- [x] Loading screen dengan progress
 
 ## Fase 4 — UI dan realtime
 - [ ] Hero (judul, tombol "Mulai Tur", input resi simulasi)
@@ -78,3 +78,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 0, Blender: Blender 5.3.0 via MCP, uji kubus bevel + smooth (108 tris) dan export GLB Draco berhasil. Status addon MCP melaporkan perlu update, eksekusi kode tetap jalan.
 - Fase 1: model dibuat lewat skrip `blender/`; `warehouse.glb` 38.620 segitiga, 50 KB (Draco), 13 mesh bersama untuk 207 node; lolos `node scripts/check-glb.mjs` dan cek visual. Empty `look_NN_*` ditambah sebagai arah pandang kamera.
 - Fase 2: Vite 8 + React 19 + TS 6 (TS 7 belum didukung typescript-eslint), ESLint + Prettier; `range` dan `camera` ditambah ke `tour.json`; decoder Draco lokal di `public/draco/`. `npm test`, `lint`, `build` lolos; model tampil di browser. Peringatan runtime `THREE.Clock deprecated` berasal dari library, bukan kode proyek.
+- Fase 3: tinggi `1400vh` (14 layar), stage sticky, Lenis + satu ScrollTrigger (`scrub: 0.6`); kamera mengikuti kurva Empty (hero ditambah) dan melambat di tiap stasiun. Tes `tests/cameraMath.test.ts` dan cek browser (dev + preview) lolos. Stasiun 3-9 dilewati sampai dimodelkan di Fase 5.

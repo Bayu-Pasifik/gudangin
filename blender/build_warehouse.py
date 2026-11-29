@@ -94,6 +94,8 @@ def build():
     stations.dock(scene)
     stations.scan(scene)
     populate(scene)
+    lib.empty(scene, "station_00_hero", (0.8, -13.5, 3.6))
+    lib.empty(scene, "look_00_hero", (0.0, 0.0, 2.2))
     lib.empty(scene, "station_01_dock", (-1.0, -7.5, 2.4))
     lib.empty(scene, "look_01_dock", (0.6, 1.5, 1.6))
     lib.empty(scene, "station_02_scan", (-1.1, 13.0, 2.3))
