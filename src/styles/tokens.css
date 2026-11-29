@@ -9,6 +9,9 @@
   --ok: #3bc47a;
   --warn: #f2c94c;
   --whatsapp: #25d366;
+  /* Written as rgb() because color-mix() needs newer iOS than the iOS 15 target. */
+  --panel-bg: rgb(43 57 71 / 0.8);
+  --panel-border: rgb(56 208 224 / 0.3);
 
   --font-title: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;

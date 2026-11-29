@@ -1,0 +1,46 @@
+.feed__title {
+  margin-bottom: 4px;
+  font-size: var(--text-xs);
+  color: var(--concrete);
+}
+
+.feed__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+}
+
+.feed__item {
+  padding: 4px 0 4px 10px;
+  border-left: 2px solid var(--cyan);
+}
+
+.feed__item + .feed__item {
+  margin-top: 4px;
+}
+
+.feed__item--packed {
+  border-left-color: var(--ok);
+}
+
+.feed__item--alert {
+  border-left-color: var(--warn);
+}
+
+.feed__item--order {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.feed__code {
+  font-family: var(--font-number);
+}
+
+/* Short and narrow screens keep two rows so the scene stays visible. */
+@media (max-width: 767px), (max-height: 700px) {
+  .feed__item:nth-child(n + 3) {
+    display: none;
+  }
+}

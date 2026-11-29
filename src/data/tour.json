@@ -17,7 +17,13 @@
     "loading": "Menyiapkan gudang",
     "railLabel": "Daftar stasiun",
     "eventLabel": "Aktivitas terbaru",
-    "packagesTitle": "Paket layanan"
+    "packagesTitle": "Paket layanan",
+    "ordersTitle": "Order berjalan",
+    "trackingStatus": "Status resi",
+    "startOver": "Kembali ke awal",
+    "packagesNote": "Harga contoh, penawaran mengikuti volume barang.",
+    "packageCta": "Tanya paket",
+    "packageMessage": "Halo, saya tertarik dengan paket {name}. Bisa minta penawaran?"
   },
   "stations": [
     {
@@ -32,6 +38,7 @@
     },
     {
       "id": "dock",
+      "feed": "events",
       "title": "Barang Masuk Tercatat",
       "range": [0.09, 0.18],
       "camera": { "target": "station_01_dock", "look": "look_01_dock" },
@@ -85,6 +92,7 @@
     },
     {
       "id": "picking",
+      "feed": "orders",
       "title": "Picking Sesuai Pesanan",
       "range": [0.51, 0.59],
       "camera": { "target": "station_05_picking", "look": "look_05_picking" },
@@ -124,6 +132,7 @@
     },
     {
       "id": "loading",
+      "feed": "events",
       "title": "Dimuat Lalu Berangkat",
       "range": [0.81, 0.9],
       "camera": { "target": "station_08_loading", "look": "look_08_loading" },

@@ -28,6 +28,8 @@ export interface Station {
   text: string;
   details: string[];
   metrics: Array<Metric | MetricRef>;
+  /** Live list shown under the metrics. */
+  feed?: 'events' | 'orders';
   interlude: string;
 }
 
@@ -54,7 +56,13 @@ export interface TourData {
     | 'loading'
     | 'railLabel'
     | 'eventLabel'
-    | 'packagesTitle',
+    | 'packagesTitle'
+    | 'ordersTitle'
+    | 'trackingStatus'
+    | 'startOver'
+    | 'packagesNote'
+    | 'packageCta'
+    | 'packageMessage',
     string
   >;
   stations: Station[];

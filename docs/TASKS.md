@@ -30,12 +30,12 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Loading screen dengan progress
 
 ## Fase 4 — UI dan realtime
-- [ ] Hero (judul, tombol "Mulai Tur", input resi simulasi)
-- [ ] `StationPanel` + `MetricCard` dari `tour.json`, tampil bertahap per momen
-- [ ] Interface `DataSource` + simulator di `src/sim/` (counter, status, event)
-- [ ] Label "Data simulasi"
-- [ ] Progress rail/minimap + lompat ke stasiun
-- [ ] CTA WhatsApp dengan pesan otomatis
+- [x] Hero (judul, tombol "Mulai Tur", input resi simulasi)
+- [x] `StationPanel` + `MetricCard` dari `tour.json`, tampil bertahap per momen
+- [x] Interface `DataSource` + simulator di `src/sim/` (counter, status, event)
+- [x] Label "Data simulasi"
+- [x] Progress rail/minimap + lompat ke stasiun
+- [x] CTA WhatsApp dengan pesan otomatis
 
 ## Fase 5 — Model lengkap (M2)
 - [ ] Bangun semua stasiun: dock, scan, rak, area khusus, picking, packing, conveyor, loading
@@ -79,3 +79,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 1: model dibuat lewat skrip `blender/`; `warehouse.glb` 38.620 segitiga, 50 KB (Draco), 13 mesh bersama untuk 207 node; lolos `node scripts/check-glb.mjs` dan cek visual. Empty `look_NN_*` ditambah sebagai arah pandang kamera.
 - Fase 2: Vite 8 + React 19 + TS 6 (TS 7 belum didukung typescript-eslint), ESLint + Prettier; `range` dan `camera` ditambah ke `tour.json`; decoder Draco lokal di `public/draco/`. `npm test`, `lint`, `build` lolos; model tampil di browser. Peringatan runtime `THREE.Clock deprecated` berasal dari library, bukan kode proyek.
 - Fase 3: tinggi `1400vh` (14 layar), stage sticky, Lenis + satu ScrollTrigger (`scrub: 0.6`); kamera mengikuti kurva Empty (hero ditambah) dan melambat di tiap stasiun. Tes `tests/cameraMath.test.ts` dan cek browser (dev + preview) lolos. Stasiun 3-9 dilewati sampai dimodelkan di Fase 5.
+- Fase 4: hero, panel bertahap, jeda antar stasiun, daftar event/order, rail, CTA WhatsApp, dan kartu paket; simulator ber-seed di balik `DataSource`. 11 tes lolos; cek browser 1280x720, 1366x640, 360x640 tanpa error dan panel muat. Nomor WhatsApp dan harga masih placeholder. Target build diturunkan ke Safari 15.

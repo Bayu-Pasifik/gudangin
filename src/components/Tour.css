@@ -10,3 +10,11 @@
   height: 100dvh;
   overflow: hidden;
 }
+
+/* Sits above the canvas; only panels and the rail catch pointer events. */
+.tour__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}

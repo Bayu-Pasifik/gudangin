@@ -1,0 +1,21 @@
+.interlude {
+  position: absolute;
+  top: 14%;
+  right: 0;
+  left: 0;
+  width: fit-content;
+  max-width: min(640px, calc(100% - 112px));
+  margin-inline: auto;
+  padding: 12px 20px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg);
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .interlude {
+    font-size: var(--text-xl);
+  }
+}
