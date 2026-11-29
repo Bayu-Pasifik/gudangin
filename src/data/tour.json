@@ -1,0 +1,152 @@
+{
+  "site": {
+    "brand": "Gudangin",
+    "tagline": "Gudang dan fulfillment yang rapi, cepat, dan terlacak.",
+    "whatsapp": "62812xxxxxxx",
+    "whatsappMessage": "Halo, saya tertarik dengan layanan gudang. Bisa minta penawaran untuk [jumlah SKU/paket per bulan]?"
+  },
+  "ui": {
+    "startTour": "Mulai Tur",
+    "whatsappCta": "Minta Penawaran",
+    "stationLabel": "STASIUN",
+    "simulationLabel": "Data simulasi",
+    "trackingLabel": "Cek resi contoh",
+    "trackingPlaceholder": "Contoh: GDG-102938",
+    "trackingButton": "Lacak",
+    "trackingInvalid": "Format resi: GDG diikuti 6 angka.",
+    "loading": "Menyiapkan gudang",
+    "railLabel": "Daftar stasiun",
+    "eventLabel": "Aktivitas terbaru",
+    "packagesTitle": "Paket layanan"
+  },
+  "stations": [
+    {
+      "id": "hero",
+      "title": "Gudang Anda, Terlacak",
+      "text": "Ikuti perjalanan barang dari pintu dock sampai berangkat ke pelanggan.",
+      "details": [],
+      "metrics": [],
+      "interlude": "Satu alur, dari barang datang sampai paket pergi."
+    },
+    {
+      "id": "dock",
+      "title": "Barang Masuk Tercatat",
+      "text": "Truk sandar di dock, muatan diturunkan dan langsung dicatat.",
+      "details": ["Jadwal bongkar diatur per truk.", "Jumlah palet dicocokkan dengan surat jalan."],
+      "metrics": [
+        { "key": "trucksToday", "label": "Truk hari ini", "base": 14, "sim": { "type": "counter", "perHour": 6 } },
+        { "key": "palletsReceived", "label": "Palet diterima", "base": 312, "sim": { "type": "counter", "perHour": 90 } }
+      ],
+      "interlude": "Yang tercatat di pintu masuk tidak hilang di dalam."
+    },
+    {
+      "id": "scan",
+      "title": "Scan Dan Inspeksi",
+      "text": "Setiap barang dipindai dan dicocokkan dengan pesanan.",
+      "details": ["Kondisi kemasan diperiksa.", "Selisih jumlah langsung ditandai."],
+      "metrics": [
+        { "key": "scanAccuracy", "label": "Akurasi scan", "unit": "%", "base": 99.6, "decimals": 1, "sim": { "type": "gauge", "min": 99.3, "max": 99.9, "step": 0.1 } },
+        { "key": "processSeconds", "label": "Waktu proses", "unit": "detik", "base": 4.2, "decimals": 1, "sim": { "type": "gauge", "min": 3.6, "max": 5.0, "step": 0.2 } },
+        { "key": "itemsPerHour", "label": "Barang / jam", "base": 1200, "sim": { "type": "gauge", "min": 1120, "max": 1290, "step": 12 } }
+      ],
+      "interlude": "Pindai sekali, datanya dipakai di semua tahap."
+    },
+    {
+      "id": "storage",
+      "title": "Setiap Rak Beralamat",
+      "text": "Barang ditempatkan di lokasi rak yang tercatat sehingga mudah ditemukan.",
+      "details": ["Kode lokasi: lorong, kolom, tingkat.", "Barang cepat laku ditaruh di tingkat bawah."],
+      "metrics": [
+        { "key": "occupancy", "label": "Okupansi gudang", "unit": "%", "base": 78, "sim": { "type": "gauge", "min": 74, "max": 82, "step": 1 } },
+        { "key": "activeSku", "label": "SKU aktif", "base": 3450, "sim": { "type": "gauge", "min": 3420, "max": 3490, "step": 3 } }
+      ],
+      "interlude": "Tidak ada barang titipan tanpa alamat."
+    },
+    {
+      "id": "cold",
+      "title": "Ruang Pendingin Terjaga",
+      "text": "Produk peka suhu disimpan di ruang pendingin yang dipantau.",
+      "details": ["Cocok untuk makanan dan minuman.", "Peringatan muncul saat suhu keluar batas."],
+      "metrics": [
+        { "key": "coldTemp", "label": "Suhu ruang", "unit": "°C", "base": 3.2, "decimals": 1, "sim": { "type": "gauge", "min": 2.4, "max": 4.4, "step": 0.2 } },
+        { "key": "coldHumidity", "label": "Kelembapan", "unit": "%", "base": 62, "sim": { "type": "gauge", "min": 58, "max": 66, "step": 1 } }
+      ],
+      "interlude": "Suhu dicatat sepanjang waktu, bukan hanya saat diperiksa."
+    },
+    {
+      "id": "picking",
+      "title": "Picking Sesuai Pesanan",
+      "text": "Petugas mengambil barang mengikuti rute rak terpendek.",
+      "details": ["Order dikelompokkan agar rute efisien.", "Barang dipindai ulang saat diambil."],
+      "metrics": [
+        { "key": "ordersPerHour", "label": "Order / jam", "base": 420, "sim": { "type": "gauge", "min": 390, "max": 455, "step": 6 } },
+        { "key": "ordersPicked", "label": "Order diambil", "base": 2180, "sim": { "type": "counter", "perHour": 420 } }
+      ],
+      "interlude": "Rute pendek berarti pesanan lebih cepat siap."
+    },
+    {
+      "id": "packing",
+      "title": "Dikemas Dengan Rapi",
+      "text": "Isi paket dicek, diberi pelindung, lalu ditutup dan dilabeli.",
+      "details": ["Ukuran kardus disesuaikan isi.", "Label kurir dicetak per pesanan."],
+      "metrics": [
+        { "key": "parcelsPerHour", "label": "Paket / jam", "base": 1240, "sim": { "type": "gauge", "min": 1180, "max": 1310, "step": 10 } },
+        { "key": "parcelsPacked", "label": "Paket dikemas", "base": 6040, "sim": { "type": "counter", "perHour": 1240 } }
+      ],
+      "interlude": "Kemasan yang pas mengurangi risiko rusak di jalan."
+    },
+    {
+      "id": "sort",
+      "title": "Sortir Per Tujuan",
+      "text": "Conveyor memisahkan paket berdasarkan kurir dan wilayah tujuan.",
+      "details": ["Setiap jalur mewakili satu kelompok tujuan.", "Paket salah jalur dikembalikan otomatis."],
+      "metrics": [
+        { "key": "parcelsSorted", "label": "Paket tersortir", "base": 5860, "sim": { "type": "counter", "perHour": 1180 } },
+        { "key": "destinations", "label": "Tujuan aktif", "base": 38, "sim": { "type": "gauge", "min": 36, "max": 40, "step": 1 } }
+      ],
+      "interlude": "Jalur yang jelas, serah terima kurir lebih singkat."
+    },
+    {
+      "id": "loading",
+      "title": "Dimuat Lalu Berangkat",
+      "text": "Paket dimuat ke truk dan statusnya berubah menjadi dikirim.",
+      "details": ["Muatan dihitung ulang sebelum pintu ditutup.", "Jam berangkat dicatat per truk."],
+      "metrics": [
+        { "key": "onTimeRate", "label": "Tepat waktu", "unit": "%", "base": 98.4, "decimals": 1, "sim": { "type": "gauge", "min": 97.6, "max": 99.2, "step": 0.2 } },
+        { "key": "parcelsShipped", "label": "Paket dikirim", "base": 5210, "sim": { "type": "counter", "perHour": 1100 } }
+      ],
+      "interlude": "Dari dock masuk ke dock keluar, semua terlacak."
+    },
+    {
+      "id": "summary",
+      "title": "Siap Kelola Gudang",
+      "text": "Ceritakan volume barang Anda, kami bantu susun paket yang sesuai.",
+      "details": ["Konsultasi awal lewat WhatsApp.", "Penawaran mengikuti jumlah SKU dan paket per bulan."],
+      "metrics": [
+        { "key": "parcelsShipped", "ref": true },
+        { "key": "scanAccuracy", "ref": true },
+        { "key": "onTimeRate", "ref": true }
+      ],
+      "interlude": ""
+    }
+  ],
+  "packages": [
+    { "id": "starter", "name": "Starter", "price": "mulai Rp ...", "includes": ["Penyimpanan rak dasar", "Picking dan packing", "Laporan stok bulanan"] },
+    { "id": "growth", "name": "Growth", "price": "mulai Rp ...", "includes": ["Semua isi Starter", "Laporan stok mingguan", "Sortir multi-kurir"] },
+    { "id": "scale", "name": "Scale", "price": "mulai Rp ...", "includes": ["Semua isi Growth", "Area penyimpanan khusus", "Jadwal bongkar muat prioritas"] }
+  ],
+  "tracking": {
+    "pattern": "^GDG-\\d{6}$",
+    "statuses": ["Diterima di dock", "Sudah dipindai", "Disimpan di rak", "Sedang dipicking", "Dikemas", "Disortir", "Dikirim"]
+  },
+  "simulation": {
+    "seed": 20261129,
+    "events": [
+      { "type": "scan", "text": "Barang dipindai di gerbang scan" },
+      { "type": "loading", "text": "Truk mulai dimuat di dock keluar" },
+      { "type": "inbound", "text": "Palet baru diterima di dock" },
+      { "type": "packed", "text": "Paket selesai dikemas" },
+      { "type": "alert", "text": "Selisih jumlah ditandai untuk dicek" }
+    ]
+  }
+}

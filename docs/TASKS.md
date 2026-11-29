@@ -3,9 +3,9 @@
 Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 0 — Persiapan
-- [ ] Tulis daftar stasiun final (9-10) dan teks placeholder tiap stasiun
-- [ ] Siapkan metrik tiap stasiun (nama, satuan, nilai dasar)
-- [ ] Siapkan Blender + Blender MCP, uji dengan objek sederhana
+- [x] Tulis daftar stasiun final (9-10) dan teks placeholder tiap stasiun
+- [x] Siapkan metrik tiap stasiun (nama, satuan, nilai dasar)
+- [x] Siapkan Blender + Blender MCP, uji dengan objek sederhana
 - [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
 
 ## Fase 1 — Prototype modeling (M1)
@@ -74,3 +74,5 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Catatan kerja
 <!-- Claude Code: tulis ringkasan singkat tiap task selesai di sini -->
 - Fase 0, repo: `PRD.md`, `STYLE.md`, `TASKS.md` dipindah ke `docs/`; git diinisialisasi (branch `main`, remote `origin` ke GitHub).
+- Fase 0, konten: `src/data/tour.json` berisi 10 stasiun (hero + 9, termasuk cold) dan 17 metrik placeholder; lolos cek struktur (id/metrik unik, judul maks 4 kata). Brand, harga, nomor WA masih placeholder.
+- Fase 0, Blender: Blender 5.3.0 via MCP, uji kubus bevel + smooth (108 tris) dan export GLB Draco berhasil. Status addon MCP melaporkan perlu update, eksekusi kode tetap jalan.
