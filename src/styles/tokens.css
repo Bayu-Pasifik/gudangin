@@ -1,0 +1,35 @@
+/* Palette, type and spacing from docs/STYLE.md. Components must not use raw hex values. */
+:root {
+  --bg: #0f1720;
+  --steel: #2b3947;
+  --concrete: #c9d1d8;
+  --paper: #f4f1ea;
+  --safety: #ff7a1a;
+  --cyan: #38d0e0;
+  --ok: #3bc47a;
+  --warn: #f2c94c;
+  --whatsapp: #25d366;
+
+  --font-title: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-number: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2rem;
+  --text-2xl: 3.5rem;
+
+  --radius-panel: 14px;
+  --radius-button: 12px;
+  --page-padding: 20px;
+  --touch-size: 44px;
+  --button-height: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 56px;
+  }
+}

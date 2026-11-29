@@ -16,11 +16,11 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
 ## Fase 2 — Setup proyek
-- [ ] Inisialisasi Vite + React + TypeScript
-- [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
-- [ ] Buat `tokens.css` dari `STYLE.md`
-- [ ] Buat `tour.json` + tipe TypeScript sesuai PRD
-- [ ] Konfigurasi Draco loader
+- [x] Inisialisasi Vite + React + TypeScript
+- [x] Pasang three, @react-three/fiber, drei, gsap, lenis
+- [x] Buat `tokens.css` dari `STYLE.md`
+- [x] Buat `tour.json` + tipe TypeScript sesuai PRD
+- [x] Konfigurasi Draco loader
 
 ## Fase 3 — Scroll dan kamera
 - [ ] Container scroll panjang + satu pin utama + Lenis
@@ -77,3 +77,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 0, konten: `src/data/tour.json` berisi 10 stasiun (hero + 9, termasuk cold) dan 17 metrik placeholder; lolos cek struktur (id/metrik unik, judul maks 4 kata). Brand, harga, nomor WA masih placeholder.
 - Fase 0, Blender: Blender 5.3.0 via MCP, uji kubus bevel + smooth (108 tris) dan export GLB Draco berhasil. Status addon MCP melaporkan perlu update, eksekusi kode tetap jalan.
 - Fase 1: model dibuat lewat skrip `blender/`; `warehouse.glb` 38.620 segitiga, 50 KB (Draco), 13 mesh bersama untuk 207 node; lolos `node scripts/check-glb.mjs` dan cek visual. Empty `look_NN_*` ditambah sebagai arah pandang kamera.
+- Fase 2: Vite 8 + React 19 + TS 6 (TS 7 belum didukung typescript-eslint), ESLint + Prettier; `range` dan `camera` ditambah ke `tour.json`; decoder Draco lokal di `public/draco/`. `npm test`, `lint`, `build` lolos; model tampil di browser. Peringatan runtime `THREE.Clock deprecated` berasal dari library, bukan kode proyek.
