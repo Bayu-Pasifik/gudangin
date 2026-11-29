@@ -19,7 +19,7 @@ def rack(scene):
         for x in (-half_x, half_x):
             parts.append(((0.07, RACK_LENGTH - 0.14, 0.1), (x, 0, level - 0.08), "safety", 0.012))
         parts.append(((RACK_DEPTH - 0.1, RACK_LENGTH - 0.14, 0.04), (0, 0, level - 0.02),
-                      "concrete", 0.008))
+                      "concrete", 0))
     return build_mesh(scene, "rack_module", parts)
 
 
@@ -29,7 +29,7 @@ def pallet(scene):
         parts.append(((1.2, 0.15, 0.025), (0, y, 0.1375), "wood", 0.006))
     for x in (-0.53, 0.0, 0.53):
         parts.append(((0.12, 0.99, 0.1), (x, 0, 0.075), "wood", 0.008))
-        parts.append(((0.14, 0.99, 0.025), (x, 0, 0.0125), "wood", 0.006))
+        parts.append(((0.14, 0.99, 0.025), (x, 0, 0.0125), "wood", 0))
     return build_mesh(scene, "pallet_module", parts)
 
 
@@ -50,6 +50,15 @@ def box_variants(scene):
         box(scene, "box_medium_module", (0.55, 0.48, 0.45)),
         box(scene, "box_large_module", (0.7, 0.6, 0.55)),
     ]
+
+
+def crate(scene):
+    """Insulated crate for the cold room, origin at the bottom face."""
+    parts = [
+        ((0.55, 0.48, 0.4), (0, 0, 0.2), "paper", 0.05),
+        ((0.57, 0.5, 0.06), (0, 0, 0.3), "cyan", 0.012),
+    ]
+    return build_mesh(scene, "crate_module", parts)
 
 
 def railing(scene):

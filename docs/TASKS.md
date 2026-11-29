@@ -38,11 +38,11 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] CTA WhatsApp dengan pesan otomatis
 
 ## Fase 5 — Model lengkap (M2)
-- [ ] Bangun semua stasiun: dock, scan, rak, area khusus, picking, packing, conveyor, loading
-- [ ] Tambah props bergerak: forklift, kardus di conveyor, truk
-- [ ] Pakai instancing untuk rak/kardus/palet
-- [ ] Export satu `warehouse.glb`, cek di bawah 4 MB
-- [ ] Atur rentang progress (`range`) tiap stasiun dan jeda ringan antar stasiun
+- [x] Bangun semua stasiun: dock, scan, rak, area khusus, picking, packing, conveyor, loading
+- [x] Tambah props bergerak: forklift, kardus di conveyor, truk
+- [x] Pakai instancing untuk rak/kardus/palet
+- [x] Export satu `warehouse.glb`, cek di bawah 4 MB
+- [x] Atur rentang progress (`range`) tiap stasiun dan jeda ringan antar stasiun
 
 ## Fase 6 — Mobile dan performa (M3)
 - [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, gerakan ambient dikurangi
@@ -80,3 +80,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 2: Vite 8 + React 19 + TS 6 (TS 7 belum didukung typescript-eslint), ESLint + Prettier; `range` dan `camera` ditambah ke `tour.json`; decoder Draco lokal di `public/draco/`. `npm test`, `lint`, `build` lolos; model tampil di browser. Peringatan runtime `THREE.Clock deprecated` berasal dari library, bukan kode proyek.
 - Fase 3: tinggi `1400vh` (14 layar), stage sticky, Lenis + satu ScrollTrigger (`scrub: 0.6`); kamera mengikuti kurva Empty (hero ditambah) dan melambat di tiap stasiun. Tes `tests/cameraMath.test.ts` dan cek browser (dev + preview) lolos. Stasiun 3-9 dilewati sampai dimodelkan di Fase 5.
 - Fase 4: hero, panel bertahap, jeda antar stasiun, daftar event/order, rail, CTA WhatsApp, dan kartu paket; simulator ber-seed di balik `DataSource`. 11 tes lolos; cek browser 1280x720, 1366x640, 360x640 tanpa error dan panel muat. Nomor WhatsApp dan harga masih placeholder. Target build diturunkan ke Safari 15.
+- Fase 5: semua area dimodelkan (cold room, picking, packing, sortir, dua dock, truk, forklift); `warehouse.glb` 74.632 segitiga, 118 KB. Instancing per zona 16 m di `src/three/instancing.ts`; forklift, paket conveyor, dan truk bergerak. 15 tes lolos dan tiap stasiun dicek di browser.

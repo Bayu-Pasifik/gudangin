@@ -3,10 +3,13 @@ import { readFileSync } from 'node:fs';
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_TRIANGLES = 80_000;
-const REQUIRED_NODES = ['00_hero', '01_dock', '02_scan'].flatMap((slug) => [
-  `station_${slug}`,
-  `look_${slug}`,
-]);
+const tour = JSON.parse(readFileSync('src/data/tour.json', 'utf8'));
+const REQUIRED_NODES = [
+  ...tour.stations.flatMap((station) => [station.camera.target, station.camera.look]),
+  'forklift_01',
+  'truck_in',
+  'truck_out',
+];
 
 const path = process.argv[2] ?? 'public/models/warehouse.glb';
 const file = readFileSync(path);

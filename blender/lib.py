@@ -63,14 +63,37 @@ def _box_mesh(size, center, slot, bevel):
     return mesh
 
 
+def _wheel_mesh(size, center, slot):
+    """Low-poly wheel with its axle along X; size is (width, diameter, diameter)."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=14, radius1=size[1] / 2,
+                          radius2=size[1] / 2, depth=size[0])
+    rims = [e for e in bm.edges if any(len(f.verts) > 4 for f in e.link_faces)]
+    bmesh.ops.bevel(bm, geom=rims, offset=0.035, segments=1, affect="EDGES", profile=0.5)
+    bmesh.ops.rotate(bm, verts=bm.verts, matrix=Matrix.Rotation(1.5707963, 3, "Y"))
+    bmesh.ops.translate(bm, vec=Vector(center), verts=bm.verts)
+    for face in bm.faces:
+        face.material_index = slot
+        face.smooth = True
+    mesh = bpy.data.meshes.new("tmp_wheel")
+    bm.to_mesh(mesh)
+    bm.free()
+    return mesh
+
+
 def build_mesh(scene, name, parts):
-    """Merge parts [(size, center, material, bevel)] into one smooth, weighted-normal mesh."""
+    """Merge parts [(size, center, material, bevel)] into one smooth, weighted-normal mesh.
+
+    A bevel of "wheel" turns that part into a cylinder.
+    """
     names = []
     bm = bmesh.new()
     for size, center, mat_name, bevel in parts:
         if mat_name not in names:
             names.append(mat_name)
-        piece = _box_mesh(size, center, names.index(mat_name), bevel)
+        slot = names.index(mat_name)
+        piece = (_wheel_mesh(size, center, slot) if bevel == "wheel"
+                 else _box_mesh(size, center, slot, bevel))
         bm.from_mesh(piece)
         bpy.data.meshes.remove(piece)
     raw = bpy.data.meshes.new(name + "_raw")

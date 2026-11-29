@@ -23,7 +23,8 @@ export function StationPanel({ station, index, timeline, children }: Props) {
 
   const metrics = resolveMetrics(station, tour.stations);
   const Title = first ? 'h1' : 'h2';
-  const side = index % 2 === 0 ? 'left' : 'right';
+  // Panels alternate sides; the last one stays left, clear of the overview shot.
+  const side = last || index % 2 === 0 ? 'left' : 'right';
 
   return (
     <section

@@ -7,8 +7,8 @@ export interface CameraStop {
   look: Vector3;
 }
 
-/** Share of one curve segment the camera keeps drifting while it lingers at a station. */
-const DRIFT = 0.06;
+/** Metres the camera keeps drifting on each side of a station while it lingers there. */
+const DRIFT = 0.8;
 /** Half length of that slow stretch, as a share of the station range. */
 const HOLD = 0.15;
 
@@ -54,16 +54,20 @@ export function createCameraPath(stops: CameraStop[]) {
     false,
     'centripetal',
   );
-  const clamp = (value: number) => Math.min(1, Math.max(0, value));
   // Travel starts before a range ends: moving only in the short gaps would feel like a jump.
   const xs = stops.flatMap(({ range: [from, to] }, i) => {
     const middle = (from + to) / 2;
     const hold = (to - from) * HOLD;
     return [i === 0 ? from : middle - hold, i === segments ? to : middle + hold];
   });
+  // Converted to a share of each segment so a long segment does not mean a long drift.
+  const drift = (from: number, to: number) => {
+    const metres = stops[from].position.distanceTo(stops[to].position);
+    return Math.min(0.1, DRIFT / metres) / segments;
+  };
   const ys = stops.flatMap((_, i) => [
-    clamp((i - DRIFT) / segments),
-    clamp((i + DRIFT) / segments),
+    i === 0 ? 0 : i / segments - drift(i, i - 1),
+    i === segments ? 1 : i / segments + drift(i, i + 1),
   ]);
   const toCurve = monotoneCurve(xs, ys);
 

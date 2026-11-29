@@ -33,7 +33,7 @@ test('progress mapping is monotone and clamped', () => {
 });
 
 test('camera travels the modelled stations without jumps', () => {
-  assert.ok(stops.length >= 3, 'hero, dock and scan must be in the GLB');
+  assert.equal(stops.length, tour.stations.length, 'every station must be in the GLB');
   const path = createCameraPath(stops);
   const position = new Vector3();
   const look = new Vector3();
@@ -42,7 +42,9 @@ test('camera travels the modelled stations without jumps', () => {
   let largestStep = 0;
   for (let i = 1; i <= 2000; i += 1) {
     path.sample(i / 2000, position, look);
-    largestStep = Math.max(largestStep, position.distanceTo(previous));
+    // The final fly-up covers far more ground than the walk through the aisle.
+    const flying = i / 2000 > tour.stations.at(-2)!.range[0];
+    largestStep = Math.max(largestStep, position.distanceTo(previous) / (flying ? 6 : 1));
     // three.js forward is -Z: the camera must keep looking ahead.
     assert.ok(look.z < position.z, `looks backwards at ${i / 2000}`);
     previous.copy(position);
@@ -63,17 +65,30 @@ test('camera sits near each station at the middle of its range', () => {
   }
 });
 
-test('camera passes through the open dock door', () => {
+test('camera stays inside doors and aisle until it flies up', () => {
   const path = createCameraPath(stops);
   const position = new Vector3();
   const look = new Vector3();
-  for (let i = 0; i <= 2000; i += 1) {
-    path.sample(i / 2000, position, look);
-    if (Math.abs(position.z) < 0.4) {
-      assert.ok(
-        Math.abs(position.x) < 2.2 && position.y < 3.7,
-        `hits wall at ${position.toArray()}`,
-      );
+  // three.js z of the walls the camera crosses, with half width and height of their opening.
+  const doors = [
+    { z: 0, halfWidth: 2.2, height: 3.7 },
+    { z: -45, halfWidth: 1.9, height: 3.0 },
+    { z: -55, halfWidth: 1.9, height: 3.0 },
+  ];
+  const [from, to] = tour.stations.at(-2)!.range;
+  // Past the middle of the loading station the camera starts to leave the building.
+  const flightFrom = (from + to) / 2 + 0.015;
+  for (let i = 0; i <= 4000; i += 1) {
+    const progress = i / 4000;
+    path.sample(progress, position, look);
+    const at = `at ${progress}: ${position.toArray().map((v) => v.toFixed(2))}`;
+    if (progress < flightFrom) assert.ok(Math.abs(position.x) < 2.6, `leaves aisle ${at}`);
+    for (const door of doors) {
+      // Above 5.5 m the camera is flying over every wall.
+      if (Math.abs(position.z - door.z) < 0.4 && position.y < 5.5) {
+        const inside = Math.abs(position.x) < door.halfWidth && position.y < door.height;
+        assert.ok(inside, `hits wall ${at}`);
+      }
     }
   }
 });
