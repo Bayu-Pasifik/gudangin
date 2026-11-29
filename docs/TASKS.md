@@ -58,11 +58,11 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [ ] Meta SEO, Open Graph, favicon
 
 ## Fase 7 — Deploy (M4)
-- [ ] `vite.config.ts` dengan `base: './'`
+- [x] `vite.config.ts` dengan `base: './'`
 - [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
 - [ ] `npm run build`, upload isi `dist/` ke shared hosting
 - [ ] Uji di domain asli (desktop + HP)
-- [ ] README singkat: cara ganti konten, model, dan sumber data
+- [x] README singkat: cara ganti konten, model, dan sumber data
 
 ## Backlog (opsional)
 - [ ] Ganti simulator dengan Google Sheets / API / WebSocket
@@ -83,3 +83,5 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 5: semua area dimodelkan (cold room, picking, packing, sortir, dua dock, truk, forklift); `warehouse.glb` 74.632 segitiga, 118 KB. Instancing per zona 16 m di `src/three/instancing.ts`; forklift, paket conveyor, dan truk bergerak. 15 tes lolos dan tiap stasiun dicek di browser.
 - Fase 6: HP memakai pixel ratio 1.5, tanpa bayangan, forklift diam; culling per zona; render berhenti saat tur di luar layar; fallback 2D (tanpa WebGL2 atau GLB gagal); reduced motion memotong kamera antar stasiun dengan fade. 19 tes lolos. Lighthouse mobile pada build lokal (PC dengan GPU desktop): Performance 71, Accessibility 100; ulangi di domain asli.
 - Fase 6, belum selesai: uji pin dan scroll di Android serta iOS Safari asli (butuh perangkat), termasuk target 30 fps.
+- Fase 7 (sebagian, atas permintaan): rilis ke GitHub Pages lewat Actions (lint, test, build, publish) di https://bayu-pasifik.github.io/gudangin/ dan README. Upload shared hosting, `.htaccess`, dan uji HP belum.
+- Perbaikan setelah cek situs live: lompat rail mendarat saat kamera masih di stasiun; culling tidak lagi menyembunyikan mesh gabungan (meja packing, dinding dock keluar). 21 tes lolos.
